@@ -8,34 +8,44 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatCardModule } from '@angular/material/card';
-import { TranslocoService,TranslocoModule } from '@jsverse/transloco';
+import { TranslocoService, TranslocoModule } from '@jsverse/transloco';
 
 @Component({
   standalone: true,
   selector: 'app-test',
   imports: [
-     CommonModule, ReactiveFormsModule,
+    CommonModule, ReactiveFormsModule,
     MatFormFieldModule, MatInputModule, MatButtonModule,
-    MatIconModule, MatSnackBarModule, MatCardModule,TranslocoModule 
+    MatIconModule, MatSnackBarModule, MatCardModule, TranslocoModule
   ],
   templateUrl: './test.component.html',
   styleUrls: ['./test.component.scss']
 })
 export class TestComponent {
   form: FormGroup;
+  lang = signal<string>('');
   submitted = signal(false); // Indica si el formulario ha sido enviado
-  hideDesc  = signal(true); // Controla visibilidad descripción
+  hideDesc = signal(true); // Controla visibilidad descripción
   lastResponse = signal<any | null>(null); // Última respuesta del servicio
 
   constructor(
     private fb: FormBuilder,
     private svc: TestService,
     private snack: MatSnackBar,
+    private transloco: TranslocoService
   ) {
     this.form = this.fb.group({
       name: ['', Validators.required],
       description: ['', Validators.required],
     });
+    this.lang.set(this.transloco.getActiveLang());
+  }
+  
+  //boton para cambiar idioma
+  toggleLang() {
+    const newLang = this.lang() === 'es' ? 'en' : 'es';
+    this.transloco.setActiveLang(newLang);
+    this.lang.set(newLang);
   }
 
   //Actualizar estado visibilidad descripción

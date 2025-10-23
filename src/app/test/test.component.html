@@ -1,34 +1,39 @@
 <mat-card class="card">
+    <div class="button">
+        <button mat-button (click)="toggleLang()">{{ 'toggleLang' | transloco }}</button>
 
-   <h1>{{ 'title' }}</h1>
+    </div>
+    <h1>{{ 'title' }}</h1>
 
     <form [formGroup]="form" (ngSubmit)="ComponentRequest()" class="form">
-      <mat-form-field appearance="outline" class="field">
-        <mat-label>Nombre</mat-label>
-        <input matInput formControlName="name" type="text" placeholder="Tu nombre">
-        <mat-error *ngIf="submitted() && form.controls['name'].errors?.['required']">
-          El nombre es obligatorio.
-        </mat-error>
-      </mat-form-field>
+        <mat-form-field appearance="outline" class="field">
+            <mat-label>Nombre</mat-label>
+            <input matInput formControlName="name" type="text" placeholder="Tu nombre">
+            <mat-error *ngIf="submitted() && form.controls['name'].errors?.['required']">
+                El nombre es obligatorio.
+            </mat-error>
+        </mat-form-field>
 
-      <mat-form-field appearance="outline" class="field">
-        <mat-label>Descripción</mat-label>
-        <input matInput [type]="hideDesc() ? 'password' : 'text'" formControlName="description" placeholder="Descripción">
-        <button type="button" mat-icon-button matSuffix (click)="toggleHideDesc()" [attr.aria-label]="'Toggle description visibility'">
-          <mat-icon>{{ hideDesc() ? 'visibility_off' : 'visibility' }}</mat-icon>
+        <mat-form-field appearance="outline" class="field">
+            <mat-label>Descripción</mat-label>
+            <input matInput [type]="hideDesc() ? 'password' : 'text'" formControlName="description"
+                placeholder="Descripción">
+            <button type="button" mat-icon-button matSuffix (click)="toggleHideDesc()"
+                [attr.aria-label]="'Toggle description visibility'">
+                <mat-icon>{{ hideDesc() ? 'visibility_off' : 'visibility' }}</mat-icon>
+            </button>
+            <mat-error *ngIf="submitted() && form.controls['description'].errors?.['required']">
+                La descripción es obligatoria.
+            </mat-error>
+        </mat-form-field>
+
+        <button mat-raised-button color="primary" type="submit" class="submit">
+            ENVIAR
         </button>
-        <mat-error *ngIf="submitted() && form.controls['description'].errors?.['required']">
-          La descripción es obligatoria.
-        </mat-error>
-      </mat-form-field>
-
-      <button mat-raised-button color="primary" type="submit" class="submit">
-        ENVIAR
-      </button>
     </form>
 
     <section *ngIf="lastResponse()" class="response">
-      <h2>Respuesta de la API</h2>
-      <pre>{{ lastResponse() | json }}</pre>
+        <h2>Respuesta de la API</h2>
+        <pre>{{ lastResponse() | json }}</pre>
     </section>
-  </mat-card>
+</mat-card>

@@ -33,6 +33,11 @@
   overflow: auto;
 }
 
+.button{
+    text-align: right; 
+    margin-bottom: 10px;
+}
+
 /* Responsividad */
 @media (min-width: 600px){
   .form{ grid-template-columns: 1fr 1fr; }
