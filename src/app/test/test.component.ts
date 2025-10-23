@@ -8,14 +8,15 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatCardModule } from '@angular/material/card';
+import { TranslocoService,TranslocoModule } from '@jsverse/transloco';
 
 @Component({
   standalone: true,
   selector: 'app-test',
   imports: [
-    CommonModule, ReactiveFormsModule,
+     CommonModule, ReactiveFormsModule,
     MatFormFieldModule, MatInputModule, MatButtonModule,
-    MatIconModule, MatSnackBarModule, MatCardModule   
+    MatIconModule, MatSnackBarModule, MatCardModule,TranslocoModule 
   ],
   templateUrl: './test.component.html',
   styleUrls: ['./test.component.scss']

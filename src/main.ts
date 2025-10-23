@@ -5,6 +5,7 @@ import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http'
 import { importProvidersFrom, isDevMode } from '@angular/core';
 import { provideAnimations } from '@angular/platform-browser/animations';
 import { AppComponent } from './app/app.component';
+import { TranslocoHttpLoader } from './app/transloco-loader';
 import { provideTransloco } from '@jsverse/transloco';
 
 bootstrapApplication(AppComponent, {
@@ -19,7 +20,7 @@ bootstrapApplication(AppComponent, {
           reRenderOnLangChange: true,
           prodMode: !isDevMode(),
         },
-        
+        loader: TranslocoHttpLoader
       }),
   ],
 }).catch(err => console.error(err));
