@@ -1,43 +1,43 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable, tap } from 'rxjs';
-export interface TestPayload {
+
+export interface TestData {
   name: string;
   description: string;
 }
 
 @Injectable({ providedIn: 'root' })
 export class TestService {
-  private readonly url = 'https://api.be-ambassador.com/api/developers/test';
+  private readonly apiUrl = 'https://api.be-ambassador.com/api/developers/test';
   private readonly appKey = '73e162fb-0d71-4225-b039-9baa8a0308e4';
 
   constructor(private http: HttpClient) {}
 
-  /** Genera GUID (ApiKey) */
-  private guid(): string {
+  /** Genera un identificador único (ApiKey) */
+  private generateApiKey(): string {
     if ('randomUUID' in crypto) return crypto.randomUUID();
     const s4 = () => Math.floor((1 + Math.random()) * 0x10000).toString(16).substring(1);
     return `${s4()}${s4()}-${s4()}-${s4()}-${s4()}-${s4()}${s4()}${s4()}`;
   }
+
   /**
-   * ServiceRequest: POST con headers y body.
-   * Además descarga apirequest.json con la respuesta.
+   * Envía los datos a la API y descarga la respuesta como apirequest.json
    */
-  ServiceRequest(body: TestPayload): Observable<any> {
+  sendRequest(data: TestData): Observable<any> {
     const headers = new HttpHeaders({
-      'ApiKey': this.guid(),
+      'ApiKey': this.generateApiKey(),
       'AppKey': this.appKey
     });
 
-    return this.http.post(this.url, body, { headers }).pipe(
-      tap((response: any) => {
-        // Guardar respuesta como archivo apirequest.json
-        const blob = new Blob([JSON.stringify(response, null, 2)], { type: 'application/json' });
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = 'apirequest.json';
-        a.click();
-        URL.revokeObjectURL(a.href);
+    return this.http.post(this.apiUrl, data, { headers }).pipe(
+      tap((res: any) => {
+        const blob = new Blob([JSON.stringify(res, null, 2)], { type: 'application/json' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = 'apirequest.json';
+        link.click();
+        URL.revokeObjectURL(link.href);
       })
     );
   }

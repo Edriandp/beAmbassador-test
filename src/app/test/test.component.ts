@@ -1,4 +1,4 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators, FormGroup } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { TestService } from '../services/test.service';
@@ -14,60 +14,70 @@ import { TranslocoService, TranslocoModule } from '@jsverse/transloco';
   standalone: true,
   selector: 'app-test',
   imports: [
-    CommonModule, ReactiveFormsModule,
-    MatFormFieldModule, MatInputModule, MatButtonModule,
-    MatIconModule, MatSnackBarModule, MatCardModule, TranslocoModule
+    CommonModule,
+    ReactiveFormsModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatButtonModule,
+    MatIconModule,
+    MatSnackBarModule,
+    MatCardModule,
+    TranslocoModule
   ],
   templateUrl: './test.component.html',
   styleUrls: ['./test.component.scss']
 })
 export class TestComponent {
-  form: FormGroup;
-  lang = signal<string>(''); //lenguaje activo
-  submitted = signal(false); // Indica si el formulario ha sido enviado
-  hideDesc = signal(true); // Controla visibilidad descripción
-  lastResponse = signal<any | null>(null); // Última respuesta del servicio
+  form: FormGroup;               // formulario reactivo
+  lang = signal('');             // idioma actual
+  sent = signal(false);          // indica si se intentó enviar
+  hideDesc = signal(true);       // controla visibilidad del campo descripción
+  response = signal<any | null>(null); // guarda la última respuesta de la API
 
   constructor(
     private fb: FormBuilder,
-    private svc: TestService,
-    private snack: MatSnackBar,
-    private transloco: TranslocoService
+    private api: TestService,
+    private snackBar: MatSnackBar,
+    private translate: TranslocoService
   ) {
     this.form = this.fb.group({
       name: ['', Validators.required],
       description: ['', Validators.required],
     });
-    this.lang.set(this.transloco.getActiveLang());
+
+    this.lang.set(this.translate.getActiveLang());
   }
-  
-  //boton para cambiar idioma
+
+  /** Alternar idioma entre español e inglés */
   toggleLang() {
-    const newLang = this.lang() === 'es' ? 'en' : 'es';
-    this.transloco.setActiveLang(newLang);
-    this.lang.set(newLang);
+    const next = this.lang() === 'es' ? 'en' : 'es';
+    this.translate.setActiveLang(next);
+    this.lang.set(next);
   }
 
-  //Actualizar estado visibilidad descripción
-  toggleHideDesc() { this.hideDesc.update(v => !v); }
+  /** Mostrar u ocultar descripción */
+  toggleDesc() {
+    this.hideDesc.update(v => !v);
+  }
 
-  ComponentRequest() {
-    this.submitted.set(true);
-    // Validar formulario
+  /** Enviar formulario a la API */
+  sendForm() {
+    this.sent.set(true);
+
     if (this.form.invalid) {
-      this.snack.open('Hay errores en el formulario.', 'Cerrar', { duration: 2500 });
+      this.snackBar.open('Completa todos los campos.', 'Cerrar', { duration: 2500 });
       return;
     }
-    //Se construye el objeto con valores del formulario
-    const payload = this.form.getRawValue(); // name, description
-    //llamada al servicio
-    this.svc.ServiceRequest(payload).subscribe({
+
+    const data = this.form.getRawValue();
+
+    this.api.sendRequest(data).subscribe({
       next: (res) => {
-        this.lastResponse.set(res);
-        this.snack.open('Tu formulario ha sido enviado con éxito', 'Cerrar', { duration: 2500 });
+        this.response.set(res);
+        this.snackBar.open('Formulario enviado con éxito.', 'Cerrar', { duration: 2500 });
       },
       error: () => {
-        this.snack.open('Error al enviar el formulario', 'Cerrar', { duration: 2500 });
+        this.snackBar.open('Error al enviar el formulario.', 'Cerrar', { duration: 2500 });
       }
     });
   }

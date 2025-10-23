@@ -4,11 +4,11 @@
     </div>
     <h1>{{ 'title' | transloco}}</h1>
 
-    <form [formGroup]="form" (ngSubmit)="ComponentRequest()" class="form">
+    <form [formGroup]="form" (ngSubmit)="sendForm()" class="form">
         <mat-form-field appearance="outline" class="field">
             <mat-label>{{ 'name' | transloco }}</mat-label>
             <input matInput formControlName="name" type="text" placeholder="Tu nombre">
-            <mat-error *ngIf="submitted() && form.controls['name'].errors?.['required']">
+            <mat-error *ngIf="sent() && form.controls['name'].errors?.['required']">
                 {{ 'requiredName' | transloco }}
             </mat-error>
         </mat-form-field>
@@ -17,11 +17,11 @@
             <mat-label>{{ 'description' | transloco }}</mat-label>
             <input matInput [type]="hideDesc() ? 'password' : 'text'" formControlName="description"
                 placeholder="Descripción">
-            <button type="button" mat-icon-button matSuffix (click)="toggleHideDesc()"
+            <button type="button" mat-icon-button matSuffix (click)="toggleDesc()"
                 [attr.aria-label]="'Toggle description visibility'">
                 <mat-icon>{{ hideDesc() ? 'visibility_off' : 'visibility' }}</mat-icon>
             </button>
-            <mat-error *ngIf="submitted() && form.controls['description'].errors?.['required']">
+            <mat-error *ngIf="sent() && form.controls['description'].errors?.['required']">
                 {{ 'requiredDesc' | transloco }}
             </mat-error>
         </mat-form-field>
@@ -31,8 +31,8 @@
         </button>
     </form>
 
-    <section *ngIf="lastResponse()" class="response">
+    <section *ngIf="response()" class="response">
         <h2>{{ 'response' | transloco }}</h2>
-        <pre>{{ lastResponse() | json }}</pre>
+        <pre>{{ response() | json }}</pre>
     </section>
 </mat-card>
