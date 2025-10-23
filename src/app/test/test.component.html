@@ -1,0 +1,38 @@
+<mat-card class="card">
+    <div class="button">
+        <button mat-button (click)="toggleLang()">{{ 'toggleLang' | transloco }}</button>
+    </div>
+    <h1>{{ 'title' | transloco}}</h1>
+
+    <form [formGroup]="form" (ngSubmit)="sendForm()" class="form">
+        <mat-form-field appearance="outline" class="field">
+            <mat-label>{{ 'name' | transloco }}</mat-label>
+            <input matInput formControlName="name" type="text" placeholder="Tu nombre">
+            <mat-error *ngIf="sent() && form.controls['name'].errors?.['required']">
+                {{ 'requiredName' | transloco }}
+            </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="field">
+            <mat-label>{{ 'description' | transloco }}</mat-label>
+            <input matInput [type]="hideDesc() ? 'password' : 'text'" formControlName="description"
+                placeholder="Descripción">
+            <button type="button" mat-icon-button matSuffix (click)="toggleDesc()"
+                [attr.aria-label]="'Toggle description visibility'">
+                <mat-icon>{{ hideDesc() ? 'visibility_off' : 'visibility' }}</mat-icon>
+            </button>
+            <mat-error *ngIf="sent() && form.controls['description'].errors?.['required']">
+                {{ 'requiredDesc' | transloco }}
+            </mat-error>
+        </mat-form-field>
+
+        <button mat-raised-button color="primary" type="submit" class="submit">
+            {{ 'submit' | transloco }}
+        </button>
+    </form>
+
+    <section *ngIf="response()" class="response">
+        <h2>{{ 'response' | transloco }}</h2>
+        <pre>{{ response() | json }}</pre>
+    </section>
+</mat-card>

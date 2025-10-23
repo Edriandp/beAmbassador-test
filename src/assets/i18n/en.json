@@ -1,0 +1,10 @@
+{
+  "title": "Test",
+  "name": "Name",
+  "description": "Description",
+  "submit": "SEND",
+  "response": "API Response",
+  "requiredName": "Name is required.",
+  "requiredDesc": "Description is required.",
+  "toggleLang": "Switch to Spanish"
+}

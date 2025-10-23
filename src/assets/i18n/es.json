@@ -1,0 +1,10 @@
+{
+  "title": "Prueba",
+  "name": "Nombre",
+  "description": "Descripción",
+  "submit": "ENVIAR",
+  "response": "Respuesta de la API",
+  "requiredName": "El nombre es obligatorio.",
+  "requiredDesc": "La descripción es obligatoria.",
+  "toggleLang": "Cambiar a inglés"
+}
