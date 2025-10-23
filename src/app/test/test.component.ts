@@ -23,7 +23,7 @@ import { TranslocoService, TranslocoModule } from '@jsverse/transloco';
 })
 export class TestComponent {
   form: FormGroup;
-  lang = signal<string>('');
+  lang = signal<string>(''); //lenguaje activo
   submitted = signal(false); // Indica si el formulario ha sido enviado
   hideDesc = signal(true); // Controla visibilidad descripción
   lastResponse = signal<any | null>(null); // Última respuesta del servicio

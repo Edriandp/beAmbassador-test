@@ -11,9 +11,7 @@ export const appConfig: ApplicationConfig = {
         config: { 
           availableLangs: ['en', 'es'],
           defaultLang: 'en',
-          // Remove this option if your application doesn't support changing language in runtime.
           reRenderOnLangChange: true,
-          prodMode: !isDevMode(),
         },
         loader: TranslocoHttpLoader
       })]
