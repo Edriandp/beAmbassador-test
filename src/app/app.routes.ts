@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-
+//redireccion al componente test
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'test' },
   {
